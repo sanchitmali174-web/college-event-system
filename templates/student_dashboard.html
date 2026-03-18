@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">🎓 Available Events</h2>
+
+<div class="row">
+
+{% for event in events %}
+
+<div class="col-md-4">
+    <div class="card shadow mb-4">
+
+        <!-- POSTER -->
+        {% if event[7] %}
+        <img src="/uploads/{{ event[7] }}" class="card-img-top" style="height:200px; object-fit:cover;">
+        {% endif %}
+
+        <div class="card-body">
+
+            <h5 class="card-title">{{ event[1] }}</h5>
+            <p>{{ event[2] }}</p>
+
+            <p>
+                📅 {{ event[3] }} <br>
+                ⏰ {{ event[4] }} <br>
+                📍 {{ event[5] }}
+            </p>
+
+            <!-- APPLY BUTTON LOGIC -->
+            {% if event[0] in applied_event_ids %}
+
+                <button class="btn btn-secondary btn-block" disabled>
+                    ✔ Applied
+                </button>
+
+            {% else %}
+
+                <form method="POST" action="/apply_event"
+                      onsubmit="return confirm('Are you sure you want to apply for this event?');">
+
+                    <input type="hidden" name="event_id" value="{{ event[0] }}">
+
+                    <button type="submit" class="btn btn-success btn-block">
+                        Apply Now
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h3>Admin Dashboard</h3>
+
+<div style="margin-bottom:15px;">
+    <a href="/add_event" class="btn btn-success">Add Event</a>
+    <a href="/students" class="btn btn-info">All Students</a>
+    <a href="/registered_students" class="btn btn-primary">Registered Students</a>
+    <a href="/notifications" class="btn btn-warning">Notifications</a>
+    <a href="/logout" class="btn btn-danger">Logout</a>
+</div>
+
+<hr>
+
+<h4>All Events</h4>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Poster</th>
+        <th>Event Name</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Venue</th>
+        <th>Action</th>
+    </tr>
+
+    {% for e in events %}
+    <tr>
+
+        <!-- POSTER COLUMN -->
+        <td>
+            {% if e[7] %}
+                <img src="{{ url_for('uploaded_file', filename=e[7]) }}"
+                     style="height:60px; width:60px; object-fit:cover; cursor:pointer; border-radius:6px;"
+                     onclick="openModal(this.src)">
+            {% else %}
+                No Poster
+            {% endif %}
+        </td>
+
+        <td>{{ e[1] }}</td>
+        <td>{{ e[2] }}</td>
+        <td>{{ e[3] }}</td>
+        <td>{{ e[4] }}</td>
+        <td>{{ e[5] }}</td>
+
+        <td>
+            <a href="/delete_event/{{ e[0] }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Are you sure you want to delete this event?');">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- ================= POSTER MODAL ================= -->
+
+<div id="posterModal"
+     style="display:none; position:fixed; top:0; left:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.8);
+            justify-content:center;
+            align-items:center;
+            z-index:9999;">
+
+    <span onclick="closeModal()"
+          style="position:absolute; top:20px; right:30px;
+                 font-size:40px; color:white; cursor:pointer;">
+        &times;
+    </span>
+
+    <img id="modalImage"
+         style="max-width:85%; max-height:85%; border-radius:10px;">
+</div>
+
+<script>
+function openModal(src) {
+    document.getElementById("posterModal").style.display = "flex";
+    document.getElementById("modalImage").src = src;
+}
+
+function closeModal() {
+    document.getElementById("posterModal").style.display = "none";
+}
+</script>
+
+{% endblock %}

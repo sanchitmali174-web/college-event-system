@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h3>Admin Login</h3>
+
+<form method="POST">
+
+    <label>Username</label>
+    <input type="text" name="username" class="form-control mb-2" required>
+
+    <label>Password</label>
+    <input type="password" name="password" class="form-control mb-2" required>
+
+    <button type="submit" class="btn btn-danger">
+        Login as Admin
+    </button>
+
+</form>
+
+{% endblock %}
+

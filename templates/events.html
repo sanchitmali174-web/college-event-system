@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h3>Events</h3>
+
+<div class="row">
+
+{% for e in events %}
+<div class="col-md-4">
+  <div class="card mb-4 shadow-sm">
+
+    {% if e[6] %}
+      <img src="{{ url_for('uploaded_file', filename=e[6]) }}" class="card-img-top" height="200">
+    {% endif %}
+
+    <div class="card-body">
+
+      <h5>{{ e[1] }}</h5>
+      <p>{{ e[2] }}</p>
+
+      <p><b>Date:</b> {{ e[3] }}</p>
+      <p><b>Category:</b> {{ e[4] }}</p>
+      <p><b>Venue:</b> {{ e[5] }}</p>
+
+      {% if "student_id" in session %}
+
+          {% if e[0] in applied_events %}
+              <button class="btn btn-success w-100" disabled>
+                  Already Registered
+              </button>
+          {% else %}
+              <a href="/apply/{{ e[0] }}" class="btn btn-primary w-100">
+                  Register
+              </a>
+          {% endif %}
+
+      {% else %}
+          <a href="/login" class="btn btn-warning w-100">
+              Login to Register
+          </a>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}
